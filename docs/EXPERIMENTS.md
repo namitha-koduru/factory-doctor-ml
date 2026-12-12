@@ -1,6 +1,6 @@
 # Experiment register: V1–V22
 
-This register summarizes the experiment families and saved outputs in the local original notebook, which is intentionally excluded from public Git tracking. The source is exploratory and not every cell carries a clean version label; version assignments below follow its labels, variable names, and surrounding sequence. Exact historical values appear in `../logs/historical-results.csv` only where an output was available. Absence of a score means no reliable corresponding saved result was found, not a score of zero.
+This register preserves the V1–V22 hackathon work recorded in the separate advanced notebook. The source is exploratory and not every cell carries a clean version label; version assignments follow its labels, variable names, and surrounding sequence. Saved historical values are in `../results/historical_hackathon_metrics.csv` where an output was available. These metrics are not results from the student notebook. Absence of a score means no reliable corresponding saved result was found, not a score of zero.
 
 | Version | Experiment | Outcome recorded in source |
 |---|---|---|

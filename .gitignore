@@ -1,13 +1,28 @@
-# Local datasets and derived files
-data/raw/**
-!data/raw/.gitkeep
-data/processed/**
-!data/processed/.gitkeep
-outputs/**
-!outputs/.gitkeep
+# Local/private notebook backups
+/.private/
+/Factory_Doctor (1).ipynb
+/factory-doctor-github.ipynb
+
+# Competition datasets and derived arrays
+/data/raw/
+/data/processed/
 *.npy
 *.npz
 *.parquet
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+credentials*
+secrets*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+
+# Model and submission artifacts
 *.pkl
 *.pickle
 *.cbm
@@ -16,30 +31,13 @@ outputs/**
 *.joblib
 *.pt
 *.pth
+/results/submission*.csv
 submission*.csv
-optimization_results*.csv
-optuna_study*.pkl
+predictions*.csv
 
-# Secrets and local configuration
-.env
-.env.*
-!.env.example
-credentials*
-secrets*
-
-# Python/Jupyter/editor artifacts
+# Python, Jupyter and editor artifacts
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
 venv/
-
-# Original experimental notebook (retain locally; do not publish)
-/Factory_Doctor (1).ipynb
-
-# Common private key and credential artifacts
-*.pem
-*.key
-*.p12
-*.pfx
-*.token

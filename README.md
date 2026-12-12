@@ -1,27 +1,41 @@
 # Factory Doctor
 
-A student project exploring five-class machine fault diagnosis from vibration signals and machine metadata. The notebook moves from data checks and signal inspection through feature engineering, model comparisons, and validation limits.
+A student machine learning study of five-class machine fault diagnosis using vibration signals and machine metadata. The notebook moves from data checks and signal inspection through feature engineering, syllabus-level models, and stratified cross-validation.
 
-AI assistance was used to organize and review the presentation of the notebook and README. The experiments and historical results come from the project work; they were not rerun during this publication review.
+## Dataset and exploration
 
-## Files
+The local run used 20,000 labeled training rows and 10,000 unlabeled test rows. The training and test waveform arrays each contain 2,048 samples per row. Training metadata and waveforms aligned, all training labels and metadata fields were present, and the training waveforms contained finite values. The data remain outside this repository and are excluded from Git.
 
-- `factory-doctor-github.ipynb` — organized exploration and evaluation notebook.
-- `docs/EXPERIMENTS.md` — V1–V22 register, including gaps in the surviving experiment record.
-- `docs/VALIDATION.md` — reproduction notes and stacking caveat.
-- `logs/historical-results.csv` — saved historical metrics, not reproduced results.
-- `requirements.txt` — Python dependencies.
+Class counts were healthy 5,821, imbalance 3,945, bearing fault 3,675, misalignment 3,553, and looseness 3,006. The largest-to-smallest ratio was 1.94. Median RMS ranged from 0.050 for healthy to 0.138 for imbalance; bearing-fault rows had a higher median spectral centroid (384.8 Hz) than the other classes in this run. These are descriptive summaries, not evidence of causation. No SMOTE was applied; class weighting was used where supported.
 
-The original experimental notebook remains in the local workspace and is intentionally excluded from public Git tracking.
+The notebook extracts 27 features from metadata and vibration signals, including time statistics, FFT band energy, shaft harmonics, and envelope RMS. It saves waveform, FFT, envelope, wavelet, class distribution, feature distribution/correlation, PCA/LDA, model comparison, confusion matrix, per-class performance, and permutation-importance plots as PNG files in `results/`.
 
-## Data and reproduction
+## Cross-validation results
 
-Provide `train_machines.csv`, `test_machines.csv`, `train_vibration.npy`, `test_vibration.npy`, and `bearings.csv` in `data/raw/`, or set `FACTORY_DOCTOR_DATA_DIR` to their directory. Install `requirements.txt` with Python 3.10–3.12 and run `factory-doctor-github.ipynb` from top to bottom. Feature extraction and five-fold training may take time.
+Models were compared using shuffled, stratified five-fold cross-validation with Macro F1 as the selection metric. Preprocessing, feature selection, and dimensionality reduction are fitted within training folds. Values below are fold means; the final column is the fold standard deviation of Macro F1.
 
-Full execution has not been verified in this workspace: the datasets are absent and the updated plots and metrics have not been regenerated. Historical results are labeled separately and are not reproduced measurements.
+The run used Python 3.11.9, NumPy 2.1.1, pandas 2.2.3, Matplotlib 3.9.2, SciPy 1.14.1, PyWavelets 1.8.0, and scikit-learn 1.9.1 with random seed 42.
 
-## Competition sharing
+| Model | Accuracy | Macro precision | Macro recall | Macro F1 | Macro F1 std |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stacking | 0.9339 | 0.9405 | 0.9371 | **0.9387** | 0.0014 |
+| Random Forest | 0.9321 | 0.9438 | 0.9318 | 0.9370 | 0.0043 |
+| Decision Tree | 0.8706 | 0.8783 | 0.8775 | 0.8779 | 0.0058 |
+| Soft Voting | 0.8689 | 0.8920 | 0.8599 | 0.8727 | 0.0035 |
+| AdaBoost | 0.8613 | 0.8793 | 0.8573 | 0.8658 | 0.0072 |
 
-The dataset/task appears consistent with Hack4Hack's Factory Doctor ML Challenge, though the project files do not identify the event. Hack4Hack's [terms](https://hack4hack.com/terms) prohibit sharing code or predictions with other teams in leaderboard/ML challenges. Its [event rules](https://hack4hack.com/hackathons/ml-challenge-qg4o) describe submitting a repository or notebook to organizers for code verification. A public GitHub release is not confirmed as permitted while the no-sharing rule applies; check the event-specific terms or obtain organizer confirmation before making this repository public.
+Stacking ranked first by mean Macro F1, but its 0.0016 lead over Random Forest is small and fold scores overlap. It is selected by the stated metric, not presented as a decisive improvement. The per-class out-of-fold F1 scores were 0.9036 for healthy, 0.9225 for bearing fault, 0.9434 for imbalance, and 0.9619 for both looseness and misalignment. The confusion matrix most often confused bearing fault (304 rows) and imbalance (212 rows) with healthy.
 
-Dataset files, credentials, model artifacts, and submissions are excluded by `.gitignore`. Verify dataset distribution rights before including any data. No files have been committed or pushed.
+Permutation importance on the first Stacking validation fold ranked harmonic 2, harmonic 4, harmonic 5, and spectral centroid highest. This is a single-fold diagnostic; detailed fold scores, class metrics, confusion matrices, and importance values are saved in `results/`.
+
+![Five-fold model comparison](results/model_comparison.png)
+
+![Stacking out-of-fold confusion matrix](results/confusion_matrix.png)
+
+These are reproduced training cross-validation results, not scores on the unlabeled competition test set. Historical hackathon results remain separately recorded in `results/historical_hackathon_metrics.csv` and `docs/EXPERIMENTS.md`; they are not results of this simplified notebook.
+
+## Run the notebook
+
+Install `requirements.txt`, place authorized dataset files under `data/raw/` or set `FACTORY_DOCTOR_DATA_DIR` to their directory, and run `factory-doctor.ipynb` from top to bottom. The notebook expects `train_machines.csv`, `test_machines.csv`, `train_vibration.npy`, `test_vibration.npy`, and `bearings.csv`; see [dataset notes](docs/DATASET.md). A successful run regenerates the plots and CSV metrics under `results/`.
+
+Dataset redistribution permission has not been confirmed, so no dataset files are included. The [Hack4Hack ML Challenge rules](https://hack4hack.com/hackathons/ml-challenge-qg4o) prohibit sharing code or predictions with other teams; check the event rules before sharing competition work. The original experimental notebook and advanced implementation backup remain local and excluded from Git. AI assistance was used to prepare the simplified notebook and repository presentation.
