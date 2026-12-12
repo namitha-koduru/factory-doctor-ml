@@ -1,0 +1,45 @@
+# Local datasets and derived files
+data/raw/**
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+outputs/**
+!outputs/.gitkeep
+*.npy
+*.npz
+*.parquet
+*.pkl
+*.pickle
+*.cbm
+*.model
+*.onnx
+*.joblib
+*.pt
+*.pth
+submission*.csv
+optimization_results*.csv
+optuna_study*.pkl
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+credentials*
+secrets*
+
+# Python/Jupyter/editor artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Original experimental notebook (retain locally; do not publish)
+/Factory_Doctor (1).ipynb
+
+# Common private key and credential artifacts
+*.pem
+*.key
+*.p12
+*.pfx
+*.token

@@ -1,0 +1,15 @@
+experiment,metric,value,unit,source,status,notes
+V1,macro_f1,96.0978425686039,percent,original notebook cell 86,historical_notebook_output,Single validation split; not reproduced
+V2,macro_f1,96.27767174625596,percent,original notebook cell 86,historical_notebook_output,Single validation split; not reproduced
+V3,macro_f1,96.81513358296172,percent,original notebook cell 86,historical_notebook_output,Single validation split; not reproduced
+V4,macro_f1,96.48172975957976,percent,original notebook cell 86,historical_notebook_output,Single validation split; not reproduced
+V5,macro_f1,96.81513358296172,percent,original notebook cell 90,historical_notebook_output,Validation-tuned blend; same score as V3
+V6,mean_fold_macro_f1,96.46212071319485,percent,original notebook cell 100,historical_notebook_output,Five-fold LightGBM output
+V6,oof_macro_f1,96.46233674413297,percent,original notebook cell 100,historical_notebook_output,Five-fold LightGBM output
+V17,overall_oof_macro_f1,96.3267,percent,original notebook cell 118,historical_notebook_output,Feature/model run; source output
+V17,overall_macro_f1,96.5418,percent,original notebook cell 120,historical_notebook_output,Second output block; exact run context should be checked
+V19,logistic_meta_oof_macro_f1,96.4066,percent,original notebook cell 134,historical_notebook_output,Second-level method has validation leakage caveat
+V19,xgboost_meta_train_macro_f1,96.9964,percent,original notebook cell 135,historical_notebook_output,Prediction on same meta training rows; training score, not validation
+V20,optimized_meta_oof_macro_f1,96.3750,percent,original notebook cell 136,historical_notebook_output,Hyperparameter selection on same OOF matrix
+V21,optimized_meta_ensemble_oof_macro_f1,96.4094,percent,original notebook cell 140,historical_notebook_output,Weights selected and scored on same OOF outputs
+V22,overall_oof_macro_f1,96.5559,percent,original notebook cell 132,historical_notebook_output,Five-fold LightGBM; not reproduced
